@@ -1,0 +1,33 @@
+<div>
+  <div class="px-8">
+    <div class="flex justify-between">
+      <div class="flex items-center gap-2">
+        <div class="bg-white w-fit p-2 shadow-sm border border-slate-100 rounded-xl">
+          <lucide-icon name="FileUser" [size]="24" color="#3c41e9" />
+        </div>
+        <div>
+          <h1 class="text-[16px] font-bold text-[#0c1420]">Payroll</h1>
+          <p class="text-[#777a83] text-sm">Manage all your invoices</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          class="bg-[#ffffff] border border-[#dadedf] px-4 py-2 text-sm text-[#777a83] rounded-md flex items-center gap-1 cursor-pointer"
+        >
+          <lucide-icon name="cloud-download" [size]="16" color="#777a83" />
+          Export
+        </button>
+        <button
+          class="bg-[#3c41e9] px-4 py-2 text-sm text-white rounded-md flex items-center gap-1 cursor-pointer"
+        >
+          <lucide-icon name="circle-arrow-out-up-right" [size]="16" color="#fff"></lucide-icon>
+          Pay All Invoices
+        </button>
+      </div>
+    </div>
+    <app-payment></app-payment>
+  </div>
+  <div class="border-t border-[#dadedf] bg-white h-screen">
+    <app-payroll-list></app-payroll-list>
+  </div>
+</div>

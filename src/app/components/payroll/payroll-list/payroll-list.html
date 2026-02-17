@@ -1,0 +1,77 @@
+<div class="p-8">
+  <div class="flex items-center mb-4">
+    <p class="flex-1 font-bold">Payroll List</p>
+    <div class="flex items-center gap-2">
+      <input
+        type="text"
+        placeholder="Search"
+        class="border border-[#dadedf] px-2 py-1 rounded-lg placeholder:text-sm"
+      />
+      <button
+        class="flex items-center gap-1 border border-[#dadedf] text-[#5b5858] rounded-lg text-sm px-3 py-1.5 cursor-pointer"
+      >
+        <lucide-icon name="funnel" [size]="16" color="#777a83"></lucide-icon>
+        Filter
+      </button>
+    </div>
+  </div>
+  <div class="mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource">
+      <ng-container matColumnDef="employee_name">
+        <th mat-header-cell *matHeaderCellDef>Employee Name</th>
+        <td mat-cell *matCellDef="let element">{{ element.employee_name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="start_date">
+        <th mat-header-cell *matHeaderCellDef>Start Date</th>
+        <td mat-cell *matCellDef="let element">{{ element.start_date }}</td>
+      </ng-container>
+      <ng-container matColumnDef="end_date">
+        <th mat-header-cell *matHeaderCellDef>End Date</th>
+        <td mat-cell *matCellDef="let element">{{ element.end_date }}</td>
+      </ng-container>
+      <ng-container matColumnDef="total_days">
+        <th mat-header-cell *matHeaderCellDef>Total Days</th>
+        <td mat-cell *matCellDef="let element">{{ element.total_days }}</td>
+      </ng-container>
+      <ng-container matColumnDef="total_hours">
+        <th mat-header-cell *matHeaderCellDef>Total Hours</th>
+        <td mat-cell *matCellDef="let element">{{ element.total_hours }}</td>
+      </ng-container>
+      <ng-container matColumnDef="invoice_amount">
+        <th mat-header-cell *matHeaderCellDef>Invoice Amount</th>
+        <td mat-cell *matCellDef="let element">{{ element.invoice_amount }}</td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let element">
+          <span
+            class="px-4 py-1 rounded-xl text-xs flex items-center gap-1 w-fit"
+            [ngClass]="element.status === 'Paid' ? 'bg-[#d9e6f9]' : 'bg-[#f8d9d8]'"
+          >
+            <span class="inline-block bg-red-400 h-2 w-2 rounded-xs"></span>
+            {{ element.status }}
+          </span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let element">
+          <div class="flex items-center gap-3">
+            <button
+              class="border border-[#777a83] px-2 py-1 rounded-lg text-xs cursor-pointer text-[#777a83] hover:text-[#3c41e9] hover:border-[#3c41e9]"
+            >
+              Details
+            </button>
+            <button
+              class="border border-[#777a83] px-2 py-1 rounded-lg text-xs cursor-pointer text-[#777a83] hover:text-[#3c41e9] hover:border-[#3c41e9]"
+            >
+              Pay
+            </button>
+          </div>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-red-400 text-white"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+</div>
